@@ -329,13 +329,20 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Show toast notification
     function showToast(message, type = 'info') {
+        const safeMessage = String(message)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
         toast.innerHTML = `
             <div class="toast-icon">
                 <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
             </div>
-            <div class="toast-message">${message}</div>
+            <div class="toast-message">${safeMessage}</div>
         `;
         
         const container = document.getElementById('toast-container');
@@ -350,7 +357,9 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => {
             toast.classList.remove('show');
             setTimeout(() => {
-                container.removeChild(toast);
+                if (container.contains(toast)) {
+                    container.removeChild(toast);
+                }
             }, 300);
         }, 3000);
     }

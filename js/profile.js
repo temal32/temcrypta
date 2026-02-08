@@ -202,7 +202,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     function showPasswordStatus(type, message) {
-        passwordStatus.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+        const safeMessage = String(message)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+        passwordStatus.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${safeMessage}`;
         passwordStatus.className = `password-status ${type}`;
     }
     

@@ -65,10 +65,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 try {
                     privateKey = await importPrivateKeyFromJWK(storedPrivateKey);
                     console.log("Private key imported successfully");
+                    setComposerState(true);
                 } catch (keyError) {
                     console.error("Failed to import private key:", keyError);
                     showToast("Failed to import your encryption key", "error");
+                    setComposerState(false, 'Import a valid private key to send messages');
                 }
+            } else {
+                setComposerState(false, 'Import your private key to send messages');
             }
             
             // Load conversations
@@ -925,12 +929,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     function escapeHtml(unsafe) {
-        return unsafe
+        const value = unsafe === null || unsafe === undefined ? '' : String(unsafe);
+        return value
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
+    }
+
+    function setComposerState(enabled, placeholderText = 'Type a message...') {
+        messageInput.disabled = !enabled;
+        sendMessageBtn.disabled = !enabled;
+        messageInput.placeholder = enabled ? 'Type a message...' : placeholderText;
     }
     
     function setupTextareaAutoResize() {
@@ -948,7 +959,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="toast-icon">
                 <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
             </div>
-            <div class="toast-message">${message}</div>
+            <div class="toast-message">${escapeHtml(message)}</div>
         `;
         
         const container = document.getElementById('toast-container');
@@ -963,7 +974,9 @@ document.addEventListener('DOMContentLoaded', function() {
         setTimeout(() => {
             toast.classList.remove('show');
             setTimeout(() => {
-                container.removeChild(toast);
+                if (container.contains(toast)) {
+                    container.removeChild(toast);
+                }
             }, 300);
         }, 3000);
     }
@@ -1024,6 +1037,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     
                     try {
                         privateKey = await importPrivateKeyFromJWK(privateKeyData);
+                        setComposerState(true);
                         showToast('Private key imported successfully', 'success');
                         
                         // Reload messages if we're in a conversation
@@ -1034,6 +1048,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         throw new Error("Key couldn't be imported: " + importError.message);
                     }
                 } catch (error) {
+                    setComposerState(false, 'Import a valid private key to send messages');
                     showToast('Error importing key: ' + error.message, 'error');
                 }
             };

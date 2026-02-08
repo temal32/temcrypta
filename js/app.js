@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 // Still load conversations
                 await loadConversations();
+                startPolling();
                 return;
             }
             
@@ -76,7 +77,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 console.log("Private key imported successfully:", privateKey instanceof CryptoKey);
             } catch (keyError) {
                 console.error("Failed to import private key:", keyError);
+                if (messageInput) {
+                    messageInput.disabled = true;
+                    messageInput.placeholder = 'Import a valid private key to send messages';
+                }
+                if (sendButton) {
+                    sendButton.disabled = true;
+                }
                 alert("Failed to import your encryption key. Please try re-importing your key file.");
+                await loadConversations();
+                startPolling();
                 return;
             }
             
@@ -804,7 +814,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // ----- Utility Functions -----
     
     function escapeHtml(unsafe) {
-        return unsafe
+        const value = unsafe === null || unsafe === undefined ? '' : String(unsafe);
+        return value
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
@@ -898,7 +909,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.conversation-item').forEach(item => {
                 const name = item.querySelector('.conversation-name').textContent.toLowerCase();
                 if (name.includes(searchTerm)) {
-                    item.style.display = 'block';
+                    item.style.display = '';
                 } else {
                     item.style.display = 'none';
                 }

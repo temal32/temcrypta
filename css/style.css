@@ -43,10 +43,13 @@ body {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .container {
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 }
@@ -56,6 +59,8 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
     padding: 1rem 1.5rem;
     background-color: var(--bg-color-light);
     border-bottom: 1px solid var(--border-color);
@@ -79,16 +84,24 @@ header h1 i {
     display: flex;
     align-items: center;
     gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
 }
 
 .user-info span {
     font-weight: 500;
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Messenger Area */
 .messenger {
     display: flex;
-    height: calc(100vh - 4rem);
+    flex: 1;
+    min-height: 0;
 }
 
 /* Sidebar Styles */
@@ -98,6 +111,7 @@ header h1 i {
     border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
+    min-height: 0;
 }
 
 .search-container {
@@ -142,6 +156,7 @@ input[type="text"]::placeholder, textarea::placeholder {
 .conversations-list {
     flex-grow: 1;
     overflow-y: auto;
+    min-height: 0;
     padding: 0.5rem 0;
     scrollbar-width: thin;
     scrollbar-color: var(--border-color) transparent;
@@ -227,6 +242,8 @@ input[type="text"]::placeholder, textarea::placeholder {
     flex-direction: column;
     background-color: var(--bg-color);
     position: relative;
+    min-width: 0;
+    min-height: 0;
 }
 
 /* Header actions and info */
@@ -269,6 +286,7 @@ input[type="text"]::placeholder, textarea::placeholder {
 
 .messages {
     flex-grow: 1;
+    min-height: 0;
     padding: 1.5rem;
     overflow-y: auto;
     display: flex;
@@ -320,7 +338,7 @@ input[type="text"]::placeholder, textarea::placeholder {
 }
 
 .message {
-    max-width: 75%;
+    max-width: min(75%, 42rem);
     padding: 0.75rem 1rem;
     border-radius: var(--border-radius-lg);
     position: relative;
@@ -513,6 +531,8 @@ button i {
     padding: 2rem;
     border-radius: var(--border-radius-lg);
     max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
     box-shadow: var(--shadow-lg);
     animation: slideModal 0.3s ease-out;
 }
@@ -612,6 +632,14 @@ button i {
 
 .hidden {
     display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
 }
 
 /* Auth form styles */
@@ -794,6 +822,10 @@ button i {
     .sidebar {
         width: 280px;
     }
+
+    .message {
+        max-width: 88%;
+    }
     
     .auth-form {
         width: 90%;
@@ -805,6 +837,22 @@ button i {
         width: 90%;
         max-width: 500px;
         margin: 20% auto;
+    }
+}
+
+@media (max-width: 1024px) {
+    header {
+        align-items: flex-start;
+    }
+
+    .user-info {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.6rem;
+    }
+
+    .user-info span {
+        max-width: 100%;
     }
 }
 
@@ -1145,4 +1193,15 @@ button i {
 
 .password-status.hidden {
     display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

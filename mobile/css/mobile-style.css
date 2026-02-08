@@ -84,6 +84,8 @@ body {
     font-size: 16px;
     overscroll-behavior-y: contain;
     overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
     padding-top: var(--safe-area-inset-top);
     padding-bottom: var(--safe-area-inset-bottom);
     padding-left: var(--safe-area-inset-left);
@@ -95,7 +97,9 @@ body {
     display: flex;
     flex-direction: column;
     height: 100vh;
-    height: calc(100vh - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+    height: 100dvh;
+    min-height: calc(100vh - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
+    min-height: calc(100dvh - var(--safe-area-inset-top) - var(--safe-area-inset-bottom));
     width: 100%;
     position: relative;
     overflow: hidden;
@@ -214,6 +218,15 @@ button:disabled, .btn-primary:disabled, .btn-secondary:disabled {
 
 button i, .btn-primary i, .btn-secondary i, .btn-tertiary i, .btn-danger i {
     font-size: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.nav-item:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
 }
 
 /* Menu Toggle Button */
@@ -509,6 +522,7 @@ button i, .btn-primary i, .btn-secondary i, .btn-tertiary i, .btn-danger i {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    max-width: 100%;
 }
 
 .conversation-time {
@@ -736,6 +750,9 @@ button i, .btn-primary i, .btn-secondary i, .btn-tertiary i, .btn-danger i {
     display: flex;
     align-items: center;
     gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .chat-info h2 i {
@@ -789,6 +806,9 @@ button i, .btn-primary i, .btn-secondary i, .btn-tertiary i, .btn-danger i {
 
 .message-content {
     line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 .message-time {
@@ -1056,6 +1076,7 @@ button i, .btn-primary i, .btn-secondary i, .btn-tertiary i, .btn-danger i {
 .toast-message {
     flex: 1;
     font-size: 14px;
+    word-break: break-word;
 }
 
 /* Loading Spinner */
@@ -1504,5 +1525,16 @@ button i, .btn-primary i, .btn-secondary i, .btn-tertiary i, .btn-danger i {
     .action-bar button {
         flex: 0 1 auto;
         min-width: 140px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
